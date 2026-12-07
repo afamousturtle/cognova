@@ -169,22 +169,6 @@
 #how > .stats {margin:clamp(32px,4vw,56px) 0 0}
 
 #home .hero-copy h1 {font-size:clamp(56px,6.6vw,114px);line-height:1.02}
-#overview-page > .studio-atlas {margin:0}
-
-.service-nav-item {display:flex;align-items:center;gap:2px}
-.service-menu summary {display:flex;align-items:center;justify-content:center;width:28px;height:32px;cursor:pointer;list-style:none;border:0;background:transparent}
-.service-menu summary::-webkit-details-marker {display:none}
-.service-menu summary::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
-.service-menu[open] summary::after {transform:rotate(225deg);margin-top:3px}
-.service-menu summary:hover,.service-menu[open] summary {color:#fff}
-.service-panel {position:absolute;top:100%;right:6%;width:min(960px,88vw);max-height:calc(100vh - 84px);overflow:auto;background:#16171e;color:#f5f5fa;border:1px solid #353641;border-radius:16px;box-shadow:0 20px 60px #0006}
-.service-columns {display:grid;grid-template-columns:repeat(4,1fr);padding:28px 12px}
-.service-columns > div {padding:0 18px}
-.service-columns > div + div {border-left:1px solid #ffffff1c}
-.service-columns strong {display:block;margin:0 8px 12px;color:#a7a6b8;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
-.site-nav .service-panel a {display:block;padding:8px;border-radius:6px;line-height:1.4}
-.site-nav .service-panel a:is(:hover,:focus-visible) {background:#ffffff0e;color:#a7e9ff}
-.service-shortcuts {display:flex;gap:24px;padding:12px 30px;background:#101116;border-top:1px solid #ffffff15}
 
 @media (min-width:1001px) {
   #home .hero-description {font-size:clamp(15px,1.4vw,22px)}

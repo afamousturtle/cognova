@@ -206,18 +206,3 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     revealer.observe(el);
   });
 }
-
-const serviceMenu = document.querySelector('.service-menu');
-document.addEventListener('click', event => {
-  if (!serviceMenu.contains(event.target) || event.target.closest('.service-panel a')) serviceMenu.open = false;
-});
-serviceMenu.addEventListener('focusout', event => {
-  if (!serviceMenu.contains(event.relatedTarget)) serviceMenu.open = false;
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && serviceMenu.open) {
-    serviceMenu.open = false;
-    serviceMenu.querySelector('summary').focus();
-  }
-});
-window.addEventListener('hashchange', () => { serviceMenu.open = false; });
