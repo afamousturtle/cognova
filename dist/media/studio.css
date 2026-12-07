@@ -140,23 +140,6 @@
 .stage-detail article p {max-width:66ch;margin:8px 0 0}
 
 #technology {min-height:calc(100dvh - 72px)}
-#technology .flow {margin-top:36px}
-.map-archive {color:#fff;border:1px solid #ffffff36;border-radius:12px;padding:8px 14px;background:#ffffff08;text-transform:none;letter-spacing:normal}
-.map-archive b,.map-archive small {display:block}
-.map-archive b {font-size:15px}
-.map-archive small {font-size:12px;color:#b9bcc8}
-@media(min-width:1101px) {
-  #technology .flow {grid-template-columns:1fr minmax(74px,.4fr) 1fr minmax(120px,.65fr) 1.15fr;padding-top:84px}
-  .map-path {position:relative}
-  .map-archive {position:absolute;bottom:calc(100% + 26px);left:50%;transform:translateX(-50%);min-width:106px}
-  .map-archive::after {content:"↑";position:absolute;top:100%;left:50%;transform:translateX(-50%);height:24px;color:var(--glow);font-size:18px}
-}
-@media(max-width:1100px) {
-  .map-path {display:grid;grid-template-columns:auto auto;place-content:center;gap:6px 16px}
-  .map-path .fwd {grid-area:1/1}
-  .map-path .back {grid-area:2/1}
-  .map-archive {grid-area:1/2/3/3;position:relative}
-  .map-archive::before {content:"→";position:absolute;right:100%;top:0;color:var(--glow)}
 }
 
 #how > .stats {margin:clamp(32px,4vw,56px) 0 0}
@@ -195,3 +178,45 @@ header .brand-wordmark {display:inline-flex;align-items:baseline;gap:11px}
 .t-hero .brand-tm {color:#c2d9ff}
 #mirror-bay .mirror-hardware{margin:0}
 #mirror-bay .mirror-hardware figcaption{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.5}
+
+/* System diagram: Brain, Sync and Core in a row, with SkillPack feeding Core and Vault keeping the sealed map. */
+.system {display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,.5fr) minmax(0,1fr) minmax(150px,.75fr) minmax(0,1.15fr);align-items:center;margin:96px 0 92px}
+.system .node {position:relative;padding:24px 22px}
+.system .node b {font-size:clamp(18px,1.5vw,22px)}
+.system .node span {margin-top:6px;font-size:14px;color:#b4b6c4}
+.sys-link {position:relative;display:grid;gap:18px;padding:0 14px}
+.sys-link span {position:relative;display:block;padding-bottom:9px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-align:center;color:var(--glow)}
+.sys-link .back {color:#b7aeff}
+.sys-link span::before {content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.75}
+.sys-link span::after {content:"";position:absolute;bottom:-3px;width:7px;height:7px;border:solid currentColor;border-width:1px 1px 0 0}
+.sys-link .fwd::after {right:0;transform:rotate(45deg)}
+.sys-link .back::after {left:0;transform:rotate(-135deg)}
+.sys-sat {position:absolute;left:50%;transform:translateX(-50%);min-width:124px;padding:10px 16px;text-align:center;border:1px solid #ffffff30;border-radius:12px;background:#0f1020}
+.sys-sat b {display:block;font-size:15px;font-weight:600}
+.sys-sat small {display:block;margin-top:2px;font-size:12px;color:#b4b6c4}
+.sys-sat::after {content:"";position:absolute;left:50%;width:1px;height:26px;background:linear-gradient(var(--glow),#9a8fff)}
+.sys-sat::before {content:"";position:absolute;left:50%;width:7px;height:7px;margin-left:-3px;border:solid #9a8fff;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.skillpack {bottom:calc(100% + 28px)}
+.skillpack::after {top:100%}
+.skillpack::before {top:calc(100% + 21px)}
+.vault {top:calc(100% + 28px)}
+.vault::after {bottom:100%}
+.vault::before {bottom:calc(100% + 1px)}
+@media(prefers-reduced-motion:no-preference){
+  .sys-link span::before {background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 12px);animation:flow 1.4s linear infinite}
+  .sys-link .back::before {animation-direction:reverse}
+}
+@media(max-width:860px){
+  .system {grid-template-columns:minmax(0,1fr);max-width:440px;margin:40px 0}
+  .sys-link {grid-template-columns:1fr 1fr;padding:16px 0}
+  .sys-link span {padding:0}
+  .sys-link span::before,.sys-link span::after {display:none}
+  .sys-link .fwd::after {display:inline;content:" ↓";position:static;border:0;transform:none}
+  .sys-sat {position:static;transform:none;grid-column:1/-1;margin:8px auto 0}
+  .node .sys-sat {margin-top:14px}
+  .sys-sat::before,.sys-sat::after {display:none}
+}
+/* The hero fits one screen: spacing and headline follow the window height. */
+#technology.t-hero {padding:clamp(40px,7vh,96px) 7% clamp(32px,6vh,80px)}
+#technology.t-hero h1 {font-size:clamp(52px,min(7vw,11vh),112px)}
+#technology .t-lead {margin-top:clamp(16px,2.6vh,28px)}

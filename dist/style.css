@@ -302,16 +302,10 @@ body:not(.on-account) header{position:sticky;top:0;z-index:50;background:#06070d
 .t-hero .eyebrow{color:#a1a1a6}
 .t-hero h1{font-size:clamp(60px,8vw,128px);letter-spacing:-.06em;line-height:.93;font-weight:600}
 .t-lead{max-width:700px;margin-top:32px;font-size:clamp(18px,1.5vw,21px);color:#a1a1a6}
-.flow{display:grid;grid-template-columns:1fr 110px 1fr 110px 1.15fr 110px 1fr;align-items:center;margin-top:100px}
 .node{border:1px solid #ffffff24;border-radius:18px;padding:22px 20px;background:#ffffff08}
 .node b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .node span{display:block;margin-top:4px;font-size:13px;color:#a1a1a6}
 .node.core{border-color:#7466ff;background:#5b4bff26;box-shadow:0 0 70px #5b4bff47}
-.link{display:flex;flex-direction:column;gap:14px;padding:0 10px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--glow);text-align:center}
-.link span{padding-bottom:7px;background:repeating-linear-gradient(90deg,var(--glow) 0 6px,transparent 6px 12px) 0 100%/24px 1px repeat-x;animation:flow 1.4s linear infinite}
-.link .back{color:#b7aeff;background-image:repeating-linear-gradient(90deg,#9a8fff 0 6px,transparent 6px 12px);animation-direction:reverse}
-.link .fwd:after{content:' →'}
-.link .back:before{content:'← '}
 @keyframes flow{to{background-position:24px 100%}}
 
 .spec-rows{margin-top:70px;border-top:1px solid var(--line)}
@@ -356,15 +350,11 @@ body:not(.on-account) header{position:sticky;top:0;z-index:50;background:#06070d
 .limit-grid{grid-template-columns:repeat(2,1fr)}
 .stage-list li{grid-template-columns:44px 1fr auto;gap:6px 18px}
 .stage-list li p{grid-column:2/-1;grid-row:2}
-.flow{grid-template-columns:1fr;max-width:440px}
-.link{flex-direction:row;justify-content:center;gap:28px;padding:14px 0}
-.link span,.link .back{background:none;padding:0;animation:none}
-.link .fwd:after{content:' ↓'}
-.link .back:before{content:'↑ '}}
+}
 @media(max-width:650px){
 .field-art{height:84px}.field h3{font-size:16px;padding:14px 14px 0}.field p{font-size:13px;padding:4px 14px 0}.field small{padding:12px 14px 16px;font-size:12px}
 .beats{grid-template-columns:1fr;gap:10px;margin-top:40px}.beats h3{margin:24px 0 8px}
-.t-hero{padding:80px 7% 80px}.t-hero h1{font-size:60px}.flow{margin-top:60px}
+.t-hero{padding:80px 7% 80px}.t-hero h1{font-size:60px}
 .spec-rows{margin-top:44px}.spec-row{grid-template-columns:1fr;gap:12px;padding:32px 0}.spec-body p{font-size:16px}
 .stage-list{margin-top:44px}.stage-list li{padding:20px}.stage-list h3{font-size:19px}
 .safety-grid{grid-template-columns:1fr;gap:10px;margin-top:40px}.safety-grid article:before{margin-bottom:26px}
@@ -790,3 +780,15 @@ footer.site-footer{display:block;padding:64px 7% 40px}
 .foot-safety strong{color:#d0d0d6;font-weight:600}
 .foot-safety a{color:#c9c2ff;text-decoration:underline;text-underline-offset:.2em}
 .foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;border-top:1px solid #ffffff1a;font-size:12px;color:#77777f}
+/* Research: a formal reference list. */
+.papers{border-top:0;margin-top:64px}
+.papers h3{display:flex;justify-content:space-between;margin:0;padding:44px 0 14px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--text)}
+.papers h3:first-child{padding-top:0}
+.papers h3 small{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.refs{list-style:none;margin:0;padding:0}
+.refs li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:28px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);transition:background .2s}
+.refs li:hover{background:linear-gradient(90deg,var(--sand),transparent 80%)}
+.ref-year{font-size:15px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:2px}
+.refs cite{display:block;max-width:820px;font-family:Georgia,"Times New Roman",serif;font-style:normal;font-size:22px;line-height:1.35;letter-spacing:-.005em;color:var(--text);text-wrap:balance}
+.ref-meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.ref-meta i{font-family:Georgia,"Times New Roman",serif;font-size:15px}
