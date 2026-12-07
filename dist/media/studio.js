@@ -78,37 +78,7 @@
       seekAngle(movie.currentTime / movie.duration * 360 + (event.key === 'ArrowLeft' ? -1 : 1));
     }
   });
-  const detailStudy = document.querySelector('.scanner-study');
-  function selectDetail(button) {
-    for (const choice of button.parentElement.querySelectorAll('[aria-controls]')) {
-      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
-    }
-    selectButton(button.parentElement, button);
-    syncPlayback();
-  }
-  detailStudy.querySelector('.study-choices').addEventListener('click', event => {
-    const button = event.target.closest('[data-detail]');
-    if (button) selectDetail(button);
-  });
-  function openScannerLink() {
-    if (location.hash === '#crown-layers') selectDetail(document.getElementById('crown-layers'));
-    if (['#scanner-design','#sync-studio'].includes(location.hash))
-      selectDetail(document.getElementById('scanner-orbit-button'));
-  }
-  openScannerLink();
-  window.addEventListener('hashchange', openScannerLink);
   document.addEventListener('visibilitychange', syncPlayback);
-  const mirror = document.querySelector('.mirror-study');
-  mirror.querySelector('.study-choices').addEventListener('click', event => {
-    const button = event.target.closest('[data-mirror-state]');
-    if (!button) return;
-    const state = button.dataset.mirrorState;
-    selectButton(button.parentElement, button);
-    mirror.dataset.state = state;
-    mirror.querySelectorAll('[data-mirror-only]').forEach(element => {
-      element.toggleAttribute('hidden', element.dataset.mirrorOnly !== state);
-    });
-  });
   const delta = document.getElementById('delta-compare');
   const learnerWiring = delta.querySelectorAll('.delta-graphs img');
   learnerWiring.forEach(image => { image.dataset.deltaAlt = image.alt; });
@@ -128,7 +98,7 @@
   });
   // A restored scroll position or a late typeface can move a direct feature link under the sticky nav.
   const entry = location.hash;
-  if (['#synaptic-tracers', '#sync-studio', '#scanner-design', '#crown-layers', '#wiring-map', '#mirror-bay', '#mirror-state', '#synthesis-model', '#delta-compare'].includes(entry)) {
+  if (['#synaptic-tracers', '#sync-studio', '#scanner-design', '#wiring-map', '#mirror-bay', '#synthesis-model', '#delta-compare'].includes(entry)) {
     let userMoved = false;
     const interrupt = () => { userMoved = true; };
     ['pointerdown','touchstart','wheel','keydown'].forEach(type =>
@@ -150,32 +120,4 @@
     onScreen = true;
     syncPlayback();
   }
-})();
-
-(() => {
-  const page = document.getElementById('tech-page');
-  const links = [...page.querySelectorAll('.tech-nav a')];
-  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
-  let frame = 0;
-  function update() {
-    frame = 0;
-    if (page.hidden) return;
-    const threshold = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 12;
-    let current = 0;
-    targets.forEach((section, i) => {
-      if (section.getBoundingClientRect().top <= threshold) current = i;
-    });
-    links.forEach((link, i) => {
-      if (i === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  function schedule() {
-    if (!frame && !page.hidden) frame = requestAnimationFrame(update);
-  }
-  window.addEventListener('scroll', schedule, {passive:true});
-  window.addEventListener('resize', schedule);
-  window.addEventListener('hashchange', schedule);
-  window.addEventListener('load', schedule);
-  schedule();
 })();

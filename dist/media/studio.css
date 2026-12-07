@@ -126,22 +126,15 @@
 .datum-key dt {font-size:14px;font-weight:600}
 .datum-key dd {font-size:13px;line-height:1.48;color:var(--muted);margin:4px 0}
 
-#tech-page {display:grid;grid-template-columns:clamp(192px,16vw,242px) minmax(0,1fr)}
-.tech-content {min-width:0}
-.tech-nav {position:sticky;top:72px;align-self:start;max-height:calc(100vh - 72px);overflow:auto;padding:28px 16px;border-right:1px solid var(--line);background:white}
-.tech-nav strong {display:block;margin:0 12px 14px;font-size:18px}
-.tech-nav a {display:block;padding:7px 12px;font-size:14px;line-height:1.35;border-radius:6px;color:var(--text)}
-.tech-nav .tech-subsection {padding-left:24px;color:var(--muted)}
-.tech-nav a:hover,.tech-nav a[aria-current="location"] {background:#f1efff;color:#4837bd}
-#tech-page .tech-content > section[id],#tech-page .tech-content .spec-row[id] {scroll-margin-top:0}
-@media(max-width:860px){#tech-page {display:block}.tech-nav {position:static;max-height:none;border-bottom:1px solid var(--line);border-right:0;columns:2}.tech-nav strong {column-span:all}.tech-nav a {break-inside:avoid}}
 
 .pipeline-index {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px;margin-top:28px}
 .pipeline-index h3 {color:#4837bd;margin:0;padding:14px 0;border-top:2px solid currentColor;font-size:20px}
 .pipeline-index ol {list-style:none;margin:0;padding:0}
-.pipeline-index a {display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.pipeline-index small {color:var(--muted);font-size:14px}
-.pipeline-index a:hover,.pipeline-index a:focus-visible {color:#5743cc}
+.pipeline-index h3 small {display:block;margin-top:4px;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:0}
+.pipeline-index li {display:grid;grid-template-columns:30px 1fr;column-gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.pipeline-index li span {grid-row:span 2;padding-top:3px;color:var(--accent);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.pipeline-index li strong {font-size:18px;letter-spacing:-.02em}
+.pipeline-index li p {margin-top:4px;font-size:15px;line-height:1.5;color:var(--muted)}
 #write-consolidate > h2 {margin-bottom:32px}
 .stage-detail article {padding:20px 0;border-top:1px solid var(--line)}
 .stage-detail article p {max-width:66ch;margin:8px 0 0}
@@ -200,3 +193,5 @@ header .brand-wordmark {display:inline-flex;align-items:baseline;gap:11px}
 
 .brand-tm {font-size:.32em;vertical-align:super;line-height:0;letter-spacing:normal}
 .t-hero .brand-tm {color:#c2d9ff}
+#mirror-bay .mirror-hardware{margin:0}
+#mirror-bay .mirror-hardware figcaption{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.5}
