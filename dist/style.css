@@ -840,3 +840,30 @@ body.on-account .site-footer{padding-top:28px;padding-bottom:28px}
 .cred-note{margin-top:16px;font-size:13px;color:var(--muted)}
 .cred-actions{margin-top:20px}
 @media(max-width:860px){.cert-dialog{grid-template-columns:1fr}.cred-stage{padding:24px}}
+/* Skye's photography, folded away until asked for. */
+#overview-page .field-art img{position:relative}
+.years li{gap:0}
+.year-photo{display:grid;grid-template-rows:0fr;margin-top:auto;transition:grid-template-rows .45s cubic-bezier(.2,.7,.3,1),padding .45s}
+.year-photo > div{overflow:hidden;min-height:0}
+.year-photo img{margin:0;opacity:0;transform:translateY(8px);transition:opacity .4s .1s,transform .4s .1s}
+.show-photos .year-photo{grid-template-rows:1fr;padding-top:18px}
+.show-photos .year-photo img{opacity:1;transform:none}
+.photo-toggle,.gallery-link{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--accent);font:500 14px var(--sans);cursor:pointer}
+.photo-toggle{margin-top:28px}
+.photo-toggle::before,.gallery-link::before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 2px,transparent 2.5px),#5b4bff14;box-shadow:inset 0 0 0 1px #5b4bff40}
+.photo-toggle:hover span,.gallery-link:hover{text-decoration:underline;text-underline-offset:3px}
+.gallery-link{margin-top:18px}
+.gallery-link span{color:var(--muted);font-weight:400}
+#stages h2 + .gallery-link{margin:18px 0 6px}
+.gallery{width:min(1200px,94vw);max-height:94vh;padding:0;border:0;border-radius:20px;background:#06070d;color:#fff;overflow:hidden;box-shadow:0 40px 100px #000a}
+.gallery::backdrop{background:#06070de6;backdrop-filter:blur(8px)}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;max-height:calc(94vh - 90px);object-fit:contain;background:#0d0f19}
+.gallery figcaption{display:flex;gap:14px;align-items:baseline;padding:18px 24px 22px;font-size:14px;color:#ffffffb3}
+.gallery figcaption b{color:#fff;font-weight:600}
+.gallery-close{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;cursor:pointer}
+.gallery-nav{position:absolute;top:calc(50% - 45px);translate:0 -50%;width:46px;height:46px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:26px;cursor:pointer}
+.gallery-nav:hover,.gallery-close:hover{background:#000c}
+.gallery-nav.prev{left:16px}.gallery-nav.next{right:16px}
+.gallery.single .gallery-nav{display:none}
+.gallery-count{position:absolute;right:24px;bottom:22px;font:12px ui-monospace,Menlo,monospace;color:#ffffff80}

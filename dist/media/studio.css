@@ -220,3 +220,5 @@ header .brand-wordmark {display:inline-flex;align-items:baseline;gap:11px}
 #technology.t-hero {padding:clamp(40px,7vh,96px) 7% clamp(32px,6vh,80px)}
 #technology.t-hero h1 {font-size:clamp(52px,min(7vw,11vh),112px)}
 #technology .t-lead {margin-top:clamp(16px,2.6vh,28px)}
+/* Gallery links sit inside .spec-name, whose number badge style must not reach them. */
+.spec-name .gallery-link span {display:inline;padding:0;border-radius:0;background:none;color:var(--muted);font-size:inherit;font-weight:400;letter-spacing:0}
