@@ -191,8 +191,6 @@
 }
 
 header .brand-wordmark {display:inline-flex;align-items:baseline;gap:11px}
-header .brand-tagline {border-left:1px solid #ffffff42;padding-left:12px;color:#c4c5ce;font-size:inherit;font-weight:400;letter-spacing:0;white-space:nowrap}
-@media (max-width:780px) {header .brand-tagline {display:none}}
 
 .market-page {padding:56px 7% 90px;background:#f4f5f9;min-height:85vh}
 .market-page > * {max-width:1440px;margin-inline:auto}

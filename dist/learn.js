@@ -598,7 +598,6 @@ function inside(lo, la, poly) { let c = false; for (let i = 0, k = poly.length -
     if (land.some(p => inside(lo, la, p))) { const x = mapX(lo).toFixed(1), y = mapY(la).toFixed(1); d += `M${x} ${y}m-${r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 -${2 * r} 0`; }
   }
   $('map-land').setAttribute('d', d);
-  $('atlas-land').setAttribute('d', d);
 })();
 
 // Offsets place nearby city labels on separate lines while each pin stays at its coordinates.
@@ -610,6 +609,7 @@ const labelOffsets = {
   shenzhen: [-4, 36], tokyo: [27, -6], osaka: [33, 19], sydney: [16, -15], melbourne: [-14, 21]
 };
 function drawOverviewMap() {
+  if (!$('atlas-cities')) return;
   $('atlas-open').textContent = numberOpen + ' open';
   $('atlas-planned').textContent = (studios.length - numberOpen) + ' in construction';
   const svgNS = 'http://www.w3.org/2000/svg';
@@ -747,7 +747,7 @@ function certificateElement(c) {
   return frame;
 }
 const certificateStack = document.querySelector('.certificate-stack');
-certificates.forEach(c => certificateStack.append(certificateElement(c)));
+if (certificateStack) certificates.forEach(c => certificateStack.append(certificateElement(c)));
 const certDialog = document.createElement('dialog'); certDialog.className = 'cert-dialog'; certDialog.setAttribute('aria-label', 'Certificate');
 certDialog.innerHTML = `<div class="cert-dialog-bar"><div><p class="cert-dialog-label">Cognova Certified</p><h3 class="cert-dialog-title"></h3></div><button class="cert-close" type="button" aria-label="Close certificate">×</button></div><div class="cert-dialog-view"></div><div class="cert-details"><div><span>Status</span><b class="cert-valid">Valid</b></div><div><span>Holder</span><b>Maya Tan</b></div><div><span>Issued</span><b class="cert-d-date"></b></div><div><span>Certificate ID</span><b class="cert-d-id"></b></div><button type="button" class="cert-copy">Copy ID</button></div>`;
 document.body.append(certDialog);

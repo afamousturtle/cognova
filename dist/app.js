@@ -20,6 +20,13 @@ tabs.forEach((tab, index) => {
   });
 });
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+/* The product film plays in a dialog over the page. */
+const filmDialog = document.getElementById('film');
+const filmVideo = filmDialog.querySelector('video');
+document.getElementById('film-open').addEventListener('click', () => { filmDialog.showModal(); filmVideo.play().catch(() => {}); });
+filmDialog.querySelector('.film-close').addEventListener('click', () => filmDialog.close());
+filmDialog.addEventListener('click', event => { if (event.target === filmDialog) filmDialog.close(); });
+filmDialog.addEventListener('close', () => filmVideo.pause());
 
 const accountViews = {'#account':'overview', '#learn':'overview', '#cart':'cart', '#sessions':'sessions', '#book':'sessions', '#vault':'vault', '#certificates':'certificates'};
 const accountLink = document.querySelector('.account-link');
@@ -65,10 +72,6 @@ function syncPage() {
   const studioRoute = hash.match(/^#book\/([a-z0-9-]+)$/);
   if (studioRoute || Object.hasOwn(accountViews, hash)) {
     openPage('account');
-    const sidebarBack = document.querySelector('.acct-side-foot a');
-    sidebarBack.href = studioRoute ? '#studio-locations' : '#home';
-    sidebarBack.textContent = studioRoute ? '← Back to Studio map' : '← Back to Cognova';
-    document.getElementById('studio-map-back').hidden = !studioRoute;
     const view = studioRoute ? 'sessions' : accountViews[hash];
     if (view) document.dispatchEvent(new CustomEvent('account:view', {detail:view}));
     if (studioRoute) document.dispatchEvent(new CustomEvent('studio:open', {detail: studioRoute[1]}));
@@ -108,10 +111,6 @@ function syncPage() {
   const pageTop = !target || hash === '#home' || hash === '#overview' || hash === '#technology';
   if (pageTop) window.scrollTo({top: 0, behavior});
   else target.scrollIntoView({behavior});
-  if (hash === '#studio-locations' && history.state?.atlasCity) {
-    const city = document.querySelector('#atlas-cities a[href="#book/' + CSS.escape(history.state.atlasCity) + '"]');
-    city?.focus({preventScroll: true});
-  }
 }
 window.addEventListener('hashchange', syncPage);
 document.getElementById('ecosystem').addEventListener('click', event => {
@@ -132,21 +131,6 @@ document.addEventListener('click', event => {
   } else if (dest === '#skillpacks' && history.state?.fromSkillPacks) {
     event.preventDefault();
     history.back();
-  } else if (link.closest('#atlas-cities')) {
-    event.preventDefault();
-    const city = dest.slice('#book/'.length);
-    // The visitor may have scrolled here from any section of Overview.
-    history.replaceState({...history.state, atlasCity: city}, '', '#studio-locations');
-    history.pushState({fromStudioMap: city}, '', dest);
-    syncPage();
-  } else if (dest === '#studio-locations' && location.hash.startsWith('#book/')) {
-    event.preventDefault();
-    const city = location.hash.slice('#book/'.length);
-    if (history.state?.fromStudioMap === city) history.back();
-    else {
-      history.replaceState({atlasCity: city}, '', dest);
-      syncPage();
-    }
   } else if (dest === location.hash) { event.preventDefault(); syncPage(); }
 });
 document.addEventListener('DOMContentLoaded', syncPage);

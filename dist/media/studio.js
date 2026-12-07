@@ -128,7 +128,7 @@
   });
   // A restored scroll position or a late typeface can move a direct feature link under the sticky nav.
   const entry = location.hash;
-  if (['#synaptic-tracers', '#sync-studio', '#scanner-design', '#crown-layers', '#wiring-map', '#mirror-bay', '#mirror-state', '#synthesis-model', '#delta-compare', '#studio-locations'].includes(entry)) {
+  if (['#synaptic-tracers', '#sync-studio', '#scanner-design', '#crown-layers', '#wiring-map', '#mirror-bay', '#mirror-state', '#synthesis-model', '#delta-compare'].includes(entry)) {
     let userMoved = false;
     const interrupt = () => { userMoved = true; };
     ['pointerdown','touchstart','wheel','keydown'].forEach(type =>
