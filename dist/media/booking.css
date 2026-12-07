@@ -136,3 +136,17 @@
 .acct .atlas-head .block-title{margin:0;max-width:none}
 .acct #atlas-map{margin-top:8px}
 .acct .studio-atlas + .two{margin-top:24px}
+
+/* Studio photo card on the atlas. */
+.studio-atlas{position:relative}
+.studio-card{position:absolute;z-index:5;width:260px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 44px -12px #10122a59,0 0 0 1px #10122a14;pointer-events:none;opacity:0;transform:translate(18px,-50%) scale(.96);transform-origin:left center;transition:opacity .18s,transform .18s}
+.studio-card.left{transform:translate(calc(-100% - 18px),-50%) scale(.96);transform-origin:right center}
+.studio-card.up{translate:0 -30%}
+.studio-card.on{opacity:1;transform:translate(18px,-50%)}
+.studio-card.left.on{transform:translate(calc(-100% - 18px),-50%)}
+.studio-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--sand)}
+.studio-card div{padding:12px 14px 14px}
+.studio-card b{display:block;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.studio-card span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.studio-card small{display:block;margin-top:8px;font-size:12px;font-weight:500;color:var(--accent)}
+.studio-card.planned small{color:var(--planned-color)}

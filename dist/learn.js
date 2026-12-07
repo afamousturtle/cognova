@@ -645,9 +645,32 @@ function drawOverviewMap() {
     const name = element('text', {x: tx, y: ty, 'text-anchor': dx < 0 ? 'end' : 'start', dy: '.32em'});
     name.textContent = s.city;
     link.append(leader, dot, name);
+    link.addEventListener('mouseenter', () => showStudioCard(s, x, y));
+    link.addEventListener('focus', () => showStudioCard(s, x, y));
+    link.addEventListener('mouseleave', hideStudioCard);
+    link.addEventListener('blur', hideStudioCard);
     cities.append(link);
   });
 }
+/* Pointing at a city on the atlas shows that Studio's photograph. */
+const studioCard = document.createElement('div');
+studioCard.className = 'studio-card'; studioCard.setAttribute('aria-hidden', 'true');
+studioCard.innerHTML = '<img alt="" decoding="async"><div><b></b><span></span><small></small></div>';
+$('atlas-map')?.after(studioCard);
+function showStudioCard(s, x, y) {
+  const map = $('atlas-map'), box = map.getBoundingClientRect(), host = studioCard.offsetParent.getBoundingClientRect();
+  const px = box.left - host.left + x / 1000 * box.width, py = box.top - host.top + y / 386 * box.height;
+  studioCard.querySelector('img').src = 'media/studios/' + s.id + '.webp?rev=relief';
+  studioCard.querySelector('b').textContent = s.city + ' Studio';
+  studioCard.querySelector('span').textContent = s.district + ' · ' + s.country;
+  studioCard.querySelector('small').textContent = s.opening ? 'In construction · opens ' + s.opening : 'Open · select to book';
+  studioCard.classList.toggle('planned', !!s.opening);
+  studioCard.classList.toggle('left', x > 600);
+  studioCard.classList.toggle('up', y > 230);
+  studioCard.style.left = px + 'px'; studioCard.style.top = py + 'px';
+  studioCard.classList.add('on');
+}
+function hideStudioCard() { studioCard.classList.remove('on'); }
 drawOverviewMap();
 
 function revealStudio(s) {
