@@ -262,10 +262,7 @@ body:not(.on-account) header{position:sticky;top:0;z-index:50;background:#06070d
 .site-nav a{position:relative;padding:26px 0}
 .site-nav a[aria-current=page]{color:#fff}
 .site-nav a[aria-current=page]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--glow)}
-.header-cta{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:8px 16px;border-radius:999px;white-space:nowrap;transition:background .2s}
-header .header-cta:hover{background:#7466ff;color:#fff}
-body.on-account .header-cta{display:none}
-@media(max-width:650px){body:not(.on-account) header{gap:12px}.site-nav{display:flex;gap:16px;margin-left:auto;font-size:13px}.site-nav a{padding:22px 0}.header-cta{display:none}.account-link{margin-left:0}.account-name{display:none}.account-link{padding:4px}}
+@media(max-width:650px){body:not(.on-account) header{gap:12px}.site-nav{display:flex;gap:16px;margin-left:auto;font-size:13px}.site-nav a{padding:22px 0}.account-link{margin-left:0}.account-name{display:none}.account-link{padding:4px}}
 .text-link,.inline-link{color:var(--accent);font-weight:500}
 .text-link{display:inline-block;margin-top:44px}
 .text-link:hover,.inline-link:hover{text-decoration:underline}
