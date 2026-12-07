@@ -52,15 +52,28 @@ document.querySelectorAll('.field [data-starting-price]').forEach(label => {
 const hours = v => v.toLocaleString('en-SG') + ' h';
 const cover = (p, version = '') => 'media/packs/' + (p.artwork || p.id + version + '.webp?rev=panorama');
 
+/* Cognova's own packs carry photography; every other pack gets a cover drawn from its field. */
+const fieldMarks = {
+  'Music & Sound': '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  'Languages': '<path d="M4 5h16v10H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+  'Technology': '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  'Design & Arts': '<path d="m12 3 7 7-7 11-7-11z"/><circle cx="12" cy="11" r="2"/>',
+  'Science & Research': '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>',
+  'Business & Enterprise': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  'Craft & Making': '<path d="M3 21h18M6 21V11l6-6 6 6v10"/><path d="M10 21v-5h4v5"/>',
+  'Food & Beverage': '<path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+  'Dance & Performance': '<path d="M2 14c3-6 5-6 8 0s5 6 8 0 3-4 4-4"/>',
+  'Sports': '<circle cx="12" cy="12" r="9"/><path d="M5.5 5.5c4 3 4 10 0 13M18.5 5.5c-4 3-4 10 0 13"/>',
+  'Foundation Catalog': '<path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>'
+};
 function packCover(p, version = '') {
-  const detail = version === '-wide';
-  let content = '';
-  let variant = 'plain';
-  if (p.artwork !== null) {
-    variant = 'photo';
-    content = `<img loading="${detail ? 'eager' : 'lazy'}" decoding="async" src="${cover(p, version)}" alt="">`;
+  if (p.artwork === undefined) {
+    const detail = version === '-wide';
+    return `<div class="skill-cover cover-photo" data-field="${p.category}"><img loading="${detail ? 'eager' : 'lazy'}" decoding="async" src="${cover(p, version)}" alt=""></div>`;
   }
-  return `<div class="skill-cover cover-${variant}" data-field="${p.category}">${content}</div>`;
+  const n = parseInt(p.id.slice(5), 10) || 0;
+  const glow = `--gx:${18 + (n * 37) % 64}%;--gy:${14 + (n * 53) % 60}%;--hue:${(n * 29) % 50 - 25}deg;--tilt:${95 + (n * 41) % 60}deg;--turn:${(n * 67) % 40 - 20}deg`;
+  return `<div class="skill-cover cover-made" data-field="${p.category}" style="${glow}"><svg class="cover-mark" viewBox="0 0 24 24" aria-hidden="true">${fieldMarks[p.category] || ''}</svg><span class="cover-pub">${p.publisher || 'Cognova'}</span><span class="cover-title">${p.title}</span></div>`;
 }
 
 /* ---------- Account navigation ---------- */
@@ -122,7 +135,7 @@ function renderCart() {
     total += p.price;
     const row = document.createElement('article');
     row.className = 'cart-row';
-    row.innerHTML = `${p.artwork === null ? '' : `<img src="${cover(p)}" alt="">`}<div><small>${p.courseCode || p.category}</small><h2>${p.title}</h2></div><strong>${money(p.price)}</strong><button class="btn-line" type="button">Remove</button><button class="btn-dark" type="button">Book a session</button>`;
+    row.innerHTML = `<div class="cart-art">${packCover(p)}</div><div><small>${p.courseCode || p.category}</small><h2>${p.title}</h2></div><strong>${money(p.price)}</strong><button class="btn-line" type="button">Remove</button><button class="btn-dark" type="button">Book a session</button>`;
     row.querySelector('.btn-line').onclick = () => setInCart(id, false);
     row.querySelector('.btn-dark').onclick = () => bookPack(p);
     items.append(row);

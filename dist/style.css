@@ -792,3 +792,25 @@ footer.site-footer{display:block;padding:64px 7% 40px}
 .refs cite{display:block;max-width:820px;font-family:Georgia,"Times New Roman",serif;font-style:normal;font-size:22px;line-height:1.35;letter-spacing:-.005em;color:var(--text);text-wrap:balance}
 .ref-meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin:10px 0 0;font-size:14px;color:var(--muted)}
 .ref-meta i{font-family:Georgia,"Times New Roman",serif;font-size:15px}
+/* Designed SkillPack covers: field gradient, field mark, title. */
+.skill-cover[data-field="Languages"]{--a:#8fd9f5;--b:#1b5aa8}
+.skill-cover[data-field="Technology"]{--a:#5a6290;--b:#10121c}
+.skill-cover[data-field="Music & Sound"]{--a:#a99bff;--b:#4a3be0}
+.skill-cover[data-field="Design & Arts"]{--a:#e2dcff;--b:#6a2ee6}
+.skill-cover[data-field="Science & Research"]{--a:#cdd5ea;--b:#4b5677}
+.skill-cover[data-field="Business & Enterprise"]{--a:#e6e8ef;--b:#5d647c}
+.skill-cover[data-field="Craft & Making"]{--a:#bdeee6;--b:#1f7670}
+.skill-cover[data-field="Food & Beverage"]{--a:#f8cc98;--b:#b45a18}
+.skill-cover[data-field="Dance & Performance"]{--a:#ecbbe9;--b:#8a3385}
+.skill-cover[data-field="Sports"]{--a:#bfe5b8;--b:#2f7a40}
+.skill-cover[data-field="Foundation Catalog"]{--a:#eef2ff;--b:#5b6fd6}
+.cover-made{display:block;overflow:hidden;color:#fff;filter:hue-rotate(var(--hue,0deg));background:radial-gradient(120% 140% at var(--gx,30%) var(--gy,20%),color-mix(in srgb,var(--a) 75%,transparent),transparent 60%),linear-gradient(160deg,var(--b),color-mix(in srgb,var(--b) 55%,#06070d))}
+.cover-made::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(var(--tilt,115deg),#ffffff0d 0 1px,transparent 1px 14px);mask:linear-gradient(90deg,transparent,#000 70%)}
+.cover-mark{position:absolute;right:-6%;top:50%;width:46%;max-width:170px;aspect-ratio:1;translate:0 -50%;rotate:var(--turn,0deg);fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
+.cover-pub{position:absolute;left:14px;top:12px;max-width:70%;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover-title{position:absolute;left:14px;right:30%;bottom:12px;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-shadow:0 1px 12px #0003}
+.pd-art .cover-pub{left:28px;top:24px;font-size:11px}
+.pd-art .cover-title{left:28px;bottom:22px;font-size:30px;right:34%}
+.pd-art .cover-mark{right:4%;width:36%}
+.cart-art{width:clamp(96px,12vw,200px);aspect-ratio:16/9;flex:none;border-radius:8px;overflow:hidden}
+.cart-art .cover-title{font-size:14px;left:10px;bottom:8px}.cart-art .cover-pub{display:none}
