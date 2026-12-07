@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0a0b"><meta name="description" content="Cognova develops Synthetic Learning, a system for learning new skills by mapping and adjusting connections in the brain."><title>Cognova Technologies</title><link rel="icon" type="image/svg+xml" href="assets/cognova-logo.svg?rev=pathways"><link rel="stylesheet" href="style.css?rev=pack-covers-3"><link rel="stylesheet" href="media/studio.css?view=hero-fit"><link rel="stylesheet" href="media/booking.css?rev=open-ring"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0a0b"><meta name="description" content="Cognova develops Synthetic Learning, a system for learning new skills by mapping and adjusting connections in the brain."><title>Cognova Technologies</title><link rel="icon" type="image/svg+xml" href="assets/cognova-logo.svg?rev=pathways"><link rel="stylesheet" href="style.css?rev=credentials"><link rel="stylesheet" href="media/studio.css?view=hero-fit"><link rel="stylesheet" href="media/booking.css?rev=account-3"></head><body>
 <header><a class="brand" href="#home" data-company-link><svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path id="cognova-mark" fill-rule="evenodd" clip-rule="evenodd" d="M11 24C5 24 3 29 5 34C7 40 16 39 22 42C30 46 30 53 27 61C24 69 19 75 14 79C9 82 9 87 13 91C17 95 22 94 25 89C29 82 31 73 39 68C48 62 55 65 65 59C71 56 75 58 79 62C83 66 85 72 90 73C96 75 99 69 96 64C94 60 89 58 84 53C77 47 76 40 78 32C80 25 86 19 87 15C89 9 82 6 77 9C73 11 72 17 68 23C62 30 54 30 45 34C39 37 37 42 32 44C27 44 24 37 21 30C18 25 15 24 11 24ZM40 55C47 46 54 40 66 38C59 48 51 53 40 55Z"/></svg><span class="brand-wordmark">Cognova</span></a><nav class="site-nav" aria-label="Main"><a href="#overview" data-tab="overview">Overview</a><a href="#technology" data-tab="technology">Technology</a><a href="#marketplace" data-tab="marketplace">SkillPacks</a></nav><a class="account-link" href="#account" aria-label="My account, Maya Tan"><span class="avatar" aria-hidden="true">MT</span><span class="account-name">Maya</span></a></header>
 <main><div id="company-page">
 <div id="overview-page" data-page="overview">
@@ -347,6 +347,7 @@
 </div>
 <div id="learn-page" class="acct" aria-label="My account" hidden>
 <aside class="acct-side">
+<p class="acct-app"><svg class="section-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#cognova-mark"/></svg>Cognova Learn</p>
 <div class="acct-profile"><span class="avatar avatar-lg" aria-hidden="true">MT</span><div><strong>Maya Tan</strong><span>Member since 2043 · Singapore</span></div></div>
 <nav class="acct-nav" aria-label="Account">
 <button type="button" data-view="overview" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.5"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.5"/></svg>My learning</button>
@@ -355,7 +356,6 @@
 <button type="button" data-view="vault"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="3"/><path d="M10 2.5v4M10 13.5v4M2.5 10h4M13.5 10h4"/></svg>Brain &amp; Vault</button>
 <button type="button" data-view="certificates"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="5"/><path d="m7 12-1.5 6L10 16l4.5 2L13 12"/></svg>Certificates</button>
 </nav>
-<div class="acct-side-foot"><a href="#home">← Back to Cognova</a></div>
 </aside>
 
 <div class="acct-main">
@@ -406,12 +406,12 @@
 </section>
 
 <section class="acct-view" data-panel="sessions" hidden>
-<div class="acct-head"><div><p class="acct-date">Cognova Studio</p><h1>Sessions</h1></div></div>
+<div class="acct-head"><div><p class="acct-date">Cognova Studio</p><h1>Sessions</h1></div><a class="btn-dark" id="book-open" href="#book">Book a session</a></div>
 <h2 class="block-title">Upcoming</h2>
 <div id="upcoming"></div>
 
-<h2 class="block-title">Book a session</h2>
-<div class="book">
+<div class="book" hidden>
+<div class="book-head"><h2 class="block-title">Book a session</h2><a class="btn-line" href="#sessions">Close</a></div>
 <section class="studio-picker" id="studio-picker" aria-labelledby="location-title">
 <div class="booking-bar"><h3 id="location-title">Choose a Studio</h3><span id="studio-count"></span></div>
 <div class="studio-directory">
@@ -427,7 +427,7 @@
 <dl class="branch-equipment"><div><dt id="sync-label">Sync scanners</dt><dd id="branch-sync"></dd></div><div><dt id="assessment-label">Assessment stations</dt><dd id="branch-stations"></dd></div></dl>
 <div class="branch-action"><p id="branch-note"></p><button class="btn-dark" id="select-studio" type="button">Book this Studio</button></div></div>
 </article></div>
-<details class="network-details"><summary>View Studio network map</summary><div class="map-card"><div class="map-wrap"><svg id="studio-map" viewBox="0 0 1000 386" role="img" aria-label="World map of Studio locations"><path id="map-land"/><path id="map-route"/></svg><div id="map-markers"></div></div><p class="map-key"><i></i>Open <i class="construction-dot"></i>In construction</p></div></details>
+
 </section>
 <dialog id="branch-gallery" class="branch-gallery" aria-labelledby="gallery-title">
   <div class="gallery-bar"><h3 id="gallery-title"></h3><button type="button" id="gallery-close" aria-label="Close Studio photos">×</button></div>
@@ -448,6 +448,12 @@
 <p class="booking-notice" id="booking-message" role="status"></p>
 </div>
 
+
+<section class="studio-atlas" id="studio-locations" aria-labelledby="atlas-title">
+<div class="atlas-head"><div><h2 id="atlas-title" class="block-title">Cognova Studios worldwide</h2><p>Select a city to book a session there.</p></div>
+<ul class="atlas-legend" aria-label="Studio status"><li><i></i><span id="atlas-open"></span></li><li><i class="planned"></i><span id="atlas-planned"></span></li></ul></div>
+<svg id="atlas-map" viewBox="0 0 1000 386" role="group" aria-labelledby="atlas-title" xmlns="http://www.w3.org/2000/svg"><path id="atlas-land" aria-hidden="true"/><g id="atlas-cities"></g></svg>
+</section>
 
 <div class="two">
 <article class="panel">
@@ -494,7 +500,7 @@
 </section>
 
 <section class="acct-view" data-panel="certificates" hidden>
-<div class="acct-head"><div><p class="acct-date">Cognova Certified</p><h1>Certificates</h1></div><p class="acct-head-note">Select a certificate to view it. Employers can check any certificate ID with Cognova Certified.</p></div>
+<div class="acct-head"><div><p class="acct-date">Cognova Certified</p><h1>Certificates</h1></div><p class="acct-head-note">Each credential is verified live by Cognova Certified. Share its link and an employer can confirm it in seconds.</p></div>
 <div class="certificate-grid" id="certificate-grid"></div>
 </section>
 </div>
@@ -533,4 +539,4 @@
 </nav>
 <p class="foot-safety"><strong>Important safety information.</strong> Synthetic Learning requires an intravenous infusion of synaptic tracers and takes place only at a Cognova Studio. Results vary, and not every synthesis succeeds; the Cognova Certified test confirms the outcome. Synthetic Learning changes the brain, not the body, so physical skills transfer poorly, and it does not transfer experience. Each session integrates one SkillPack. Restoring from Cognova Vault returns the brain to its state at the time of the scan, and everything learned or experienced since is lost. <a href="#limits">What Synthetic Learning does and doesn’t do</a></p>
 <div class="foot-legal"><span>© 2045 Cognova Technologies. Singapore.</span><span>Synthetic Learning is a trademark of Cognova Technologies.</span></div>
-</footer><script src="catalog.js?rev=independent-catalog"></script><script src="app.js?rev=no-service-menu"></script><script src="studios.js?rev=prime-room"></script><script src="learn.js?rev=pack-covers-2"></script><script src="media/studio.js?view=tech-compact"></script><script src="media/wiring-map.js"></script><script src="media/brand-motion.js?rev=write-pathways"></script></body></html>
+</footer><script src="catalog.js?rev=drawn-covers"></script><script src="app.js?rev=account"></script><script src="studios.js?rev=prime-room"></script><script src="learn.js?rev=credentials"></script><script src="media/studio.js?view=tech-compact"></script><script src="media/wiring-map.js"></script><script src="media/brand-motion.js?rev=write-pathways"></script></body></html>

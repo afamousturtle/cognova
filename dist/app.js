@@ -75,7 +75,10 @@ function syncPage() {
     const view = studioRoute ? 'sessions' : accountViews[hash];
     if (view) document.dispatchEvent(new CustomEvent('account:view', {detail:view}));
     if (studioRoute) document.dispatchEvent(new CustomEvent('studio:open', {detail: studioRoute[1]}));
-    if (studioRoute || hash === '#book') document.querySelector('.book')?.scrollIntoView({behavior: 'instant'});
+    const booking = document.querySelector('.book');
+    booking.hidden = !(studioRoute || hash === '#book');
+    document.getElementById('book-open').hidden = !booking.hidden;
+    if (!booking.hidden) booking.scrollIntoView({behavior: 'instant'});
     else window.scrollTo({top: 0, behavior: 'instant'});
     return;
   }

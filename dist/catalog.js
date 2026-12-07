@@ -342,7 +342,7 @@ window.COGNOVA_CATALOG = [
     "description": "Shape chords with drawbars and comp behind a soloist.",
     "publisher": "Northbank Keys",
     "physical": true,
-    "artwork": "pack-49.webp",
+    "artwork": null,
     "price": 2950
   },
   {
@@ -352,7 +352,7 @@ window.COGNOVA_CATALOG = [
     "description": "Build patches from oscillators and filters, then perform them live.",
     "publisher": "Northbank Keys",
     "physical": true,
-    "artwork": "pack-50.webp",
+    "artwork": null,
     "price": 2450
   },
   {
@@ -362,7 +362,7 @@ window.COGNOVA_CATALOG = [
     "description": "Coordinate bellows, melody keys and bass buttons to accompany a tune.",
     "publisher": "Northbank Keys",
     "physical": true,
-    "artwork": "pack-51.webp",
+    "artwork": null,
     "price": 2600
   },
   {
@@ -372,7 +372,7 @@ window.COGNOVA_CATALOG = [
     "description": "Accompany a singer with open chords, fingerpicking and steady strumming.",
     "publisher": "Cognova",
     "physical": true,
-    "artwork": "pack-52.webp",
+    "artwork": null,
     "price": 2350
   },
   {
@@ -382,7 +382,7 @@ window.COGNOVA_CATALOG = [
     "description": "Play riffs and lead lines with clean bends, muting and amplifier control.",
     "publisher": "Cognova",
     "physical": true,
-    "artwork": "pack-53.webp",
+    "artwork": null,
     "price": 2600
   },
   {
@@ -392,7 +392,7 @@ window.COGNOVA_CATALOG = [
     "description": "Lock a bass line to the kick drum and connect chord changes.",
     "publisher": "Strand Music Workshop",
     "physical": true,
-    "artwork": "pack-54.webp",
+    "artwork": null,
     "price": 2250
   },
   {
@@ -402,7 +402,7 @@ window.COGNOVA_CATALOG = [
     "description": "Fingerpick melodies and switch chord shapes in time.",
     "publisher": "Strand Music Workshop",
     "physical": true,
-    "artwork": "pack-55.webp",
+    "artwork": null,
     "price": 1550
   },
   {
@@ -412,7 +412,7 @@ window.COGNOVA_CATALOG = [
     "description": "Coordinate both hands to play arpeggios and bring out a melody.",
     "publisher": "Strand Music Workshop",
     "physical": true,
-    "artwork": "pack-56.webp",
+    "artwork": null,
     "price": 3200
   },
   {
@@ -422,7 +422,7 @@ window.COGNOVA_CATALOG = [
     "description": "Shape a melody with controlled bow strokes and accurate shifts.",
     "publisher": "Strand Music Workshop",
     "physical": true,
-    "artwork": "pack-57.webp",
+    "artwork": null,
     "price": 3400
   },
   {
@@ -432,7 +432,7 @@ window.COGNOVA_CATALOG = [
     "description": "Play inner harmonies with balanced bow pressure and precise intonation.",
     "publisher": "Strand Music Workshop",
     "physical": true,
-    "artwork": "pack-58.webp",
+    "artwork": null,
     "price": 3250
   },
   {
@@ -442,7 +442,7 @@ window.COGNOVA_CATALOG = [
     "description": "Connect phrases across strings with smooth bow changes.",
     "publisher": "Strand Music Workshop",
     "physical": true,
-    "artwork": "pack-59.webp",
+    "artwork": null,
     "price": 3400
   },
   {
@@ -452,7 +452,7 @@ window.COGNOVA_CATALOG = [
     "description": "Walk a bass line and keep a steady pulse beneath an ensemble.",
     "publisher": "Strand Music Workshop",
     "physical": true,
-    "artwork": "pack-60.webp",
+    "artwork": null,
     "price": 3150
   },
   {
@@ -462,7 +462,7 @@ window.COGNOVA_CATALOG = [
     "description": "Shape a clear tone and articulate phrases across registers.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-61.webp",
+    "artwork": null,
     "price": 2550
   },
   {
@@ -472,7 +472,7 @@ window.COGNOVA_CATALOG = [
     "description": "Cross the register break smoothly while sustaining a melodic line.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-62.webp",
+    "artwork": null,
     "price": 2650
   },
   {
@@ -482,7 +482,7 @@ window.COGNOVA_CATALOG = [
     "description": "Control breath, articulation and phrasing through a complete melody.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-63.webp",
+    "artwork": null,
     "price": 2800
   },
   {
@@ -492,7 +492,7 @@ window.COGNOVA_CATALOG = [
     "description": "Balance reed pressure and airflow for a steady, centered tone.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-64.webp",
+    "artwork": null,
     "price": 3300
   },
   {
@@ -502,7 +502,7 @@ window.COGNOVA_CATALOG = [
     "description": "Coordinate breath and fingerings across wide intervals.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-65.webp",
+    "artwork": null,
     "price": 3350
   },
   {
@@ -512,7 +512,7 @@ window.COGNOVA_CATALOG = [
     "description": "Shape clear attacks and move between notes with controlled air.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-66.webp",
+    "artwork": null,
     "price": 2800
   },
   {
@@ -522,7 +522,7 @@ window.COGNOVA_CATALOG = [
     "description": "Place slide positions by ear and connect notes cleanly.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-67.webp",
+    "artwork": null,
     "price": 2700
   },
   {
@@ -532,7 +532,7 @@ window.COGNOVA_CATALOG = [
     "description": "Center pitches and shape a legato phrase across registers.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-68.webp",
+    "artwork": null,
     "price": 3300
   },
   {
@@ -542,7 +542,7 @@ window.COGNOVA_CATALOG = [
     "description": "Anchor an ensemble with steady bass notes and measured breaths.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-69.webp",
+    "artwork": null,
     "price": 2850
   },
   {
@@ -552,7 +552,7 @@ window.COGNOVA_CATALOG = [
     "description": "Phrase a melody against a syncopated Brazilian groove.",
     "publisher": "Meridian Winds",
     "physical": true,
-    "artwork": "pack-70.webp",
+    "artwork": null,
     "price": 1550
   },
   {
@@ -562,7 +562,7 @@ window.COGNOVA_CATALOG = [
     "description": "Hold a groove across kick, snare and hi-hat, then lead into a fill.",
     "publisher": "Pulse Percussion Studio",
     "physical": true,
-    "artwork": "pack-71.webp",
+    "artwork": null,
     "price": 2650
   },
   {
@@ -572,7 +572,7 @@ window.COGNOVA_CATALOG = [
     "description": "Combine bass tones, slaps and ghost notes to accompany a song.",
     "publisher": "Pulse Percussion Studio",
     "physical": true,
-    "artwork": "pack-72.webp",
+    "artwork": null,
     "price": 1450
   },
   {
@@ -582,7 +582,7 @@ window.COGNOVA_CATALOG = [
     "description": "Alternate mallets and sustain a melody with even rolls.",
     "publisher": "Pulse Percussion Studio",
     "physical": true,
-    "artwork": "pack-73.webp",
+    "artwork": null,
     "price": 2500
   },
   {
@@ -592,7 +592,7 @@ window.COGNOVA_CATALOG = [
     "description": "Voice distinct strokes and keep a repeating rhythmic cycle.",
     "publisher": "Pulse Percussion Studio",
     "physical": true,
-    "artwork": "pack-74.webp",
+    "artwork": null,
     "price": 2850
   },
   {
@@ -602,7 +602,7 @@ window.COGNOVA_CATALOG = [
     "description": "Move between note fields and sustain a calypso melody with rolls.",
     "publisher": "Pulse Percussion Studio",
     "physical": true,
-    "artwork": "pack-75.webp",
+    "artwork": null,
     "price": 2300
   },
   {
@@ -612,7 +612,7 @@ window.COGNOVA_CATALOG = [
     "description": "Pluck a melody and shape its pitch with left-hand bends.",
     "publisher": "Silk & Bamboo Ensemble",
     "physical": true,
-    "artwork": "pack-76.webp",
+    "artwork": null,
     "price": 2800
   },
   {
@@ -622,7 +622,7 @@ window.COGNOVA_CATALOG = [
     "description": "Combine open strings, stopped tones and harmonics in a short piece.",
     "publisher": "Silk & Bamboo Ensemble",
     "physical": true,
-    "artwork": "pack-77.webp",
+    "artwork": null,
     "price": 3200
   },
   {
@@ -632,7 +632,7 @@ window.COGNOVA_CATALOG = [
     "description": "Alternate plucked notes and tremolo to sustain a melodic phrase.",
     "publisher": "Silk & Bamboo Ensemble",
     "physical": true,
-    "artwork": "pack-78.webp",
+    "artwork": null,
     "price": 3350
   },
   {
@@ -642,7 +642,7 @@ window.COGNOVA_CATALOG = [
     "description": "Control bow changes and find pitches on a fretless neck.",
     "publisher": "Silk & Bamboo Ensemble",
     "physical": true,
-    "artwork": "pack-79.webp",
+    "artwork": null,
     "price": 3100
   },
   {
@@ -652,7 +652,7 @@ window.COGNOVA_CATALOG = [
     "description": "Shape bamboo-flute melodies with tonguing and finger ornaments.",
     "publisher": "Silk & Bamboo Ensemble",
     "physical": true,
-    "artwork": "pack-80.webp",
+    "artwork": null,
     "price": 2450
   },
   {
@@ -662,7 +662,7 @@ window.COGNOVA_CATALOG = [
     "description": "Alternate bamboo beaters to balance melody and accompaniment.",
     "publisher": "Silk & Bamboo Ensemble",
     "physical": true,
-    "artwork": "pack-81.webp",
+    "artwork": null,
     "price": 2850
   },
   {
@@ -672,7 +672,7 @@ window.COGNOVA_CATALOG = [
     "description": "Control the double reed and articulate an ornamented melody.",
     "publisher": "Silk & Bamboo Ensemble",
     "physical": true,
-    "artwork": "pack-82.webp",
+    "artwork": null,
     "price": 2800
   },
   {
@@ -682,7 +682,7 @@ window.COGNOVA_CATALOG = [
     "description": "Shape a melodic phrase with string bends against the drone.",
     "publisher": "Crossroads String Studio",
     "physical": true,
-    "artwork": "pack-83.webp",
+    "artwork": null,
     "price": 3200
   },
   {
@@ -692,7 +692,7 @@ window.COGNOVA_CATALOG = [
     "description": "Use the risha to articulate phrases on a fretless fingerboard.",
     "publisher": "Crossroads String Studio",
     "physical": true,
-    "artwork": "pack-84.webp",
+    "artwork": null,
     "price": 2850
   },
   {
@@ -702,7 +702,7 @@ window.COGNOVA_CATALOG = [
     "description": "Pick the strings and press behind the bridges to bend notes.",
     "publisher": "Crossroads String Studio",
     "physical": true,
-    "artwork": "pack-85.webp",
+    "artwork": null,
     "price": 2800
   },
   {
@@ -712,7 +712,7 @@ window.COGNOVA_CATALOG = [
     "description": "Use the bachi to alternate ringing notes and percussive attacks.",
     "publisher": "Crossroads String Studio",
     "physical": true,
-    "artwork": "pack-86.webp",
+    "artwork": null,
     "price": 2900
   },
   {
@@ -722,7 +722,7 @@ window.COGNOVA_CATALOG = [
     "description": "Shake, stir and balance classic cocktails to suit a guest’s taste.",
     "publisher": "Straits Bar Collective",
     "physical": true,
-    "artwork": "pack-87.webp",
+    "artwork": null,
     "price": 2300
   },
   {
@@ -732,7 +732,7 @@ window.COGNOVA_CATALOG = [
     "description": "Build the classic Sling and adjust sweetness, acidity and dilution.",
     "publisher": "Straits Bar Collective",
     "physical": true,
-    "artwork": "pack-88.webp",
+    "artwork": null,
     "price": 990
   },
   {
@@ -742,7 +742,7 @@ window.COGNOVA_CATALOG = [
     "description": "Dial in espresso and texture milk for a flat white or latte.",
     "publisher": "Tembusu Coffee Works",
     "physical": true,
-    "artwork": "pack-89.webp",
+    "artwork": null,
     "price": 1850
   },
   {
@@ -752,7 +752,7 @@ window.COGNOVA_CATALOG = [
     "description": "Compose a restaurant dessert with a main element, sauce and crisp garnish.",
     "publisher": "Saffron Pastry Atelier",
     "physical": true,
-    "artwork": "pack-90.webp",
+    "artwork": null,
     "price": 2450
   },
   {
@@ -762,7 +762,7 @@ window.COGNOVA_CATALOG = [
     "description": "Laminate shortening dough, wrap a filling and bake flaky egg-yolk pastries.",
     "publisher": "Jade Oven Workshop",
     "physical": true,
-    "artwork": "pack-91.webp",
+    "artwork": null,
     "price": 2300
   },
   {
@@ -772,7 +772,7 @@ window.COGNOVA_CATALOG = [
     "description": "Judge fermentation, shape a loaf and score it for the oven.",
     "publisher": "Fieldstone Bakehouse",
     "physical": true,
-    "artwork": "pack-92.webp",
+    "artwork": null,
     "price": 2100
   },
   {
@@ -782,7 +782,7 @@ window.COGNOVA_CATALOG = [
     "description": "Select seasonal stems and arrange a hand-tied bouquet or table centerpiece.",
     "publisher": "Stem & Form Studio",
     "physical": true,
-    "artwork": "pack-93.webp",
+    "artwork": null,
     "price": 1650
   },
   {
@@ -792,7 +792,7 @@ window.COGNOVA_CATALOG = [
     "description": "Blend a clipper fade and refine the neckline and sideburns.",
     "publisher": "Keel Barber Studio",
     "physical": true,
-    "artwork": "pack-94.webp",
+    "artwork": null,
     "price": 2600
   },
   {
@@ -802,7 +802,7 @@ window.COGNOVA_CATALOG = [
     "description": "Match skin tones and build a long-wearing look for daylight and photography.",
     "publisher": "Atelier Nine",
     "physical": true,
-    "artwork": "pack-95.webp",
+    "artwork": null,
     "price": 2350
   },
   {
@@ -812,7 +812,7 @@ window.COGNOVA_CATALOG = [
     "description": "Adjust water temperature and infusion time while hosting a tea tasting.",
     "publisher": "Still Leaf Tea House",
     "physical": true,
-    "artwork": "pack-96.webp",
+    "artwork": null,
     "price": 1550
   },
   {
@@ -822,7 +822,7 @@ window.COGNOVA_CATALOG = [
     "description": "Run a soundcheck and balance vocals and instruments for a small venue.",
     "publisher": "Kestrel Learning",
     "physical": true,
-    "artwork": "pack-97.webp",
+    "artwork": null,
     "price": 2750
   },
   {

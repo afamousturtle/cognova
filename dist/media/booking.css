@@ -130,3 +130,9 @@
 
 .studio-map-back{align-self:flex-start;color:#5143c9;font-size:14px;font-weight:500}
 .studio-map-back:is(:hover,:focus-visible){text-decoration:underline}
+/* In the account, the atlas sits on a white panel like the other account cards. */
+.acct .studio-atlas{margin:32px 0 0;padding:24px 28px 20px;border:0;border-radius:20px;background:#fff}
+.acct .atlas-head > div{flex:1 1 auto}
+.acct .atlas-head .block-title{margin:0;max-width:none}
+.acct #atlas-map{margin-top:8px}
+.acct .studio-atlas + .two{margin-top:24px}

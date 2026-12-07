@@ -100,7 +100,7 @@ const steps = [
   ['Mirror', '10:05', 'Loaded to Mirror bay SG-14'],
   ['Synthesize', '10:07', 'Delta computed, 3.1M changes'],
   ['Verify', '13:48', 'Benchmark 94/100, stability passed'],
-  ['Write', '14:20', 'Delta written in 41 min'],
+  ['Write', '14:20', 'Delta written in 41 min · Mirror erased'],
   ['Consolidate', 'Now', 'Night 3 of 4 complete']
 ];
 steps.forEach(([name, time, note], i) => {
@@ -568,13 +568,13 @@ $('booking-form').addEventListener('submit',e=>{
 });
 
 [
-  ['2045-06-06', 'Spanish', 'Studio session · Singapore'],
+  ['2045-06-06', 'Spanish', 'Studio session · Singapore · Mirror erased'],
   ['2045-04-18', 'Python Programming', 'Certified test · 96/100'],
-  ['2045-04-11', 'Python Programming', 'Studio session · Singapore'],
+  ['2045-04-11', 'Python Programming', 'Studio session · Singapore · Mirror erased'],
   ['2045-02-06', 'Mandarin', 'Certified test · 92/100'],
-  ['2045-01-30', 'Mandarin', 'Studio session · Singapore'],
+  ['2045-01-30', 'Mandarin', 'Studio session · Singapore · Mirror erased'],
   ['2044-11-22', 'Digital Skills', 'Certified test · 98/100'],
-  ['2044-11-15', 'Digital Skills', 'Studio session · Singapore']
+  ['2044-11-15', 'Digital Skills', 'Studio session · Singapore · Mirror erased']
 ].forEach(([d, t, what]) => { const li = document.createElement('li'); li.innerHTML = `<div><b>${t}</b><br><small>${what}</small></div><span>${dateFormat(d, {day:'numeric', month:'short', year:'numeric'})}</span>`; $('history').append(li); });
 
 /* World map */
@@ -610,7 +610,7 @@ function inside(lo, la, poly) { let c = false; for (let i = 0, k = poly.length -
   for (let la = TOP - 1; la > TOP - SPAN; la -= 2) for (let lo = -179; lo < 180; lo += 2) {
     if (land.some(p => inside(lo, la, p))) { const x = mapX(lo).toFixed(1), y = mapY(la).toFixed(1); d += `M${x} ${y}m-${r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 -${2 * r} 0`; }
   }
-  $('map-land').setAttribute('d', d);
+  $('atlas-land').setAttribute('d', d);
 })();
 
 // Offsets place nearby city labels on separate lines while each pin stays at its coordinates.
@@ -665,6 +665,7 @@ document.addEventListener('studio:open', event => {
 });
 
 function drawMap() {
+  if (!$('map-markers')) return;
   const route = $('map-route');
   if (studio === home) route.setAttribute('d', '');
   else {
@@ -739,53 +740,75 @@ function frame() {
 function startBrain() { if (raf) return; if (reduce.matches) { drawBrain(); return; } raf = requestAnimationFrame(frame); }
 function stopBrain() { cancelAnimationFrame(raf); raf = 0; }
 
-/* ---------- Certificates ---------- */
+/* ---------- Certificates: digital credentials, checked live against Cognova Certified ---------- */
 const certificates = [
-  {title:'Python Programming', date:'2045-04-18', id:'CC-2045-PY-48213', category:'Technology', score:'96 / 100'},
-  {title:'Mandarin', date:'2045-02-06', id:'CC-2045-MD-31907', category:'Languages', score:'92 / 100'},
-  {title:'Digital Skills', date:'2044-11-22', id:'CC-2044-DS-77450', category:'Foundation Catalog', score:'98 / 100'}
+  {title:'Python Programming', date:'2045-04-18', id:'CC-2045-PY-48213', category:'Technology', score:96, map:'WM-SG-450411-3MZD', session:'2045-04-11'},
+  {title:'Mandarin', date:'2045-02-06', id:'CC-2045-MD-31907', category:'Languages', score:92, map:'WM-SG-450130-9TRB', session:'2045-01-30'},
+  {title:'Digital Skills', date:'2044-11-22', id:'CC-2044-DS-77450', category:'Foundation Catalog', score:98, map:'WM-SG-441115-4HXE', session:'2044-11-15'}
 ];
-function certificateElement(c) {
-  const frame = document.createElement('div'); frame.className = 'cert-frame';
-  frame.innerHTML = `<div class="cert">
-    <div class="cert-top"><span class="cert-brand">${logoSvg}Cognova Certified</span><span class="cert-id">${c.id}</span></div>
-    <div class="cert-body"><p class="cert-kicker">Certificate of Proficiency</p><p class="cert-small">This certifies that</p><p class="cert-name">Maya Tan</p>
-      <p class="cert-small">has passed the Cognova Certified test in</p><p class="cert-skill">${c.title}</p><p class="cert-meta">${c.category} SkillPack · Benchmark score ${c.score}</p></div>
-    <div class="cert-foot">
-      <div class="cert-sign"><span class="cert-signature">Arjun Rao</span><span class="cert-line"></span><b>Dr. Arjun Rao</b><span>Co-founder &amp; CEO</span></div>
-      <div class="cert-seal" aria-hidden="true"><div>${logoSvg}</div></div>
-      <div class="cert-sign"><span class="cert-signature">Wei Chen</span><span class="cert-line"></span><b>Dr. Wei Chen</b><span>Co-founder &amp; Chief Scientist</span></div>
-    </div>
-    <div class="cert-strip"><span>Issued ${dateFormat(c.date)} · Singapore Studio</span><span>Cognova Technologies · Singapore</span></div></div>`;
-  return frame;
+// A ring of marks derived from the certificate ID: the credential's visual signature.
+function signatureRing(id) {
+  let h = 2166136261; for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  let marks = '';
+  for (let i = 0; i < 72; i++) {
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    const a = i / 72 * Math.PI * 2, len = 5 + (h % 11), r = 34;
+    const x1 = 50 + Math.cos(a) * r, y1 = 50 + Math.sin(a) * r, x2 = 50 + Math.cos(a) * (r + len), y2 = 50 + Math.sin(a) * (r + len);
+    marks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" opacity="${(.35 + (h % 7) / 10).toFixed(2)}"/>`;
+  }
+  return `<svg class="cred-ring" viewBox="0 0 100 100" aria-hidden="true">${marks}<circle cx="50" cy="50" r="30"/></svg>`;
 }
-const certificateStack = document.querySelector('.certificate-stack');
-if (certificateStack) certificates.forEach(c => certificateStack.append(certificateElement(c)));
+function credentialElement(c) {
+  const el = document.createElement('div'); el.className = 'cred'; el.dataset.field = c.category;
+  el.innerHTML = `<div class="cred-sheen" aria-hidden="true"></div>
+    <div class="cred-top"><span class="cred-brand">${logoSvg}Cognova Certified</span><span class="cred-live"><i></i>Verified</span></div>
+    <div class="cred-main"><div><p class="cred-field">${c.category}</p><p class="cred-skill">${c.title}</p><p class="cred-holder">Maya Tan</p></div>
+      <div class="cred-score">${signatureRing(c.id)}<b>${c.score}</b><small>/ 100</small></div></div>
+    <div class="cred-foot"><span>${c.id}</span><span>Issued ${dateFormat(c.date, {day:'numeric', month:'short', year:'numeric'})}</span></div>`;
+  return el;
+}
 const certDialog = document.createElement('dialog'); certDialog.className = 'cert-dialog'; certDialog.setAttribute('aria-label', 'Certificate');
-certDialog.innerHTML = `<div class="cert-dialog-bar"><div><p class="cert-dialog-label">Cognova Certified</p><h3 class="cert-dialog-title"></h3></div><button class="cert-close" type="button" aria-label="Close certificate">×</button></div><div class="cert-dialog-view"></div><div class="cert-details"><div><span>Status</span><b class="cert-valid">Valid</b></div><div><span>Holder</span><b>Maya Tan</b></div><div><span>Issued</span><b class="cert-d-date"></b></div><div><span>Certificate ID</span><b class="cert-d-id"></b></div><button type="button" class="cert-copy">Copy ID</button></div>`;
+certDialog.innerHTML = `<button class="cert-close" type="button" aria-label="Close certificate">×</button>
+  <div class="cred-stage"></div>
+  <div class="cred-record"><p class="cert-dialog-label">Verification record</p><h3 class="cert-dialog-title"></h3>
+    <p class="cred-status"><i></i>Valid · checked with Cognova Certified just now</p>
+    <dl class="cred-facts">
+      <div><dt>Holder</dt><dd>Maya Tan</dd></div>
+      <div><dt>Benchmark</dt><dd class="cd-score"></dd></div>
+      <div><dt>Issued</dt><dd class="cd-date"></dd></div>
+      <div><dt>Tested at</dt><dd>Singapore Studio</dd></div>
+      <div><dt>Studio session</dt><dd class="cd-session"></dd></div>
+      <div><dt>Wiring map</dt><dd class="cd-map"></dd></div>
+      <div class="wide"><dt>Certificate ID</dt><dd class="cd-id"></dd></div>
+    </dl>
+    <p class="cred-note">Anyone with this link can check that the credential is genuine. It shows the skill, score and date, never your wiring map.</p>
+    <div class="cred-actions"><button type="button" class="btn-dark cert-copy">Copy verification link</button></div>
+  </div>`;
 document.body.append(certDialog);
 certDialog.querySelector('.cert-close').addEventListener('click', () => certDialog.close());
 certDialog.addEventListener('click', e => { if (e.target === certDialog) certDialog.close(); });
 const copyButton = certDialog.querySelector('.cert-copy');
-copyButton.addEventListener('click', async () => { try { await navigator.clipboard.writeText(copyButton.dataset.id); copyButton.textContent = 'Copied'; } catch { copyButton.textContent = copyButton.dataset.id; } setTimeout(() => copyButton.textContent = 'Copy ID', 1600); });
+copyButton.addEventListener('click', async () => { const link = 'https://certified.cognova.com/' + copyButton.dataset.id; try { await navigator.clipboard.writeText(link); copyButton.textContent = 'Link copied'; } catch { copyButton.textContent = link; } setTimeout(() => copyButton.textContent = 'Copy verification link', 1800); });
 function openCertificate(c) {
   certDialog.querySelector('.cert-dialog-title').textContent = c.title;
-  certDialog.querySelector('.cert-dialog-view').replaceChildren(certificateElement(c));
-  certDialog.querySelector('.cert-d-date').textContent = dateFormat(c.date);
-  certDialog.querySelector('.cert-d-id').textContent = c.id;
-  copyButton.dataset.id = c.id; copyButton.textContent = 'Copy ID';
+  certDialog.querySelector('.cred-stage').replaceChildren(credentialElement(c));
+  certDialog.querySelector('.cd-score').textContent = `${c.score} / 100 · ${Math.round(c.score / 2)} of 50 tasks`;
+  certDialog.querySelector('.cd-date').textContent = dateFormat(c.date);
+  certDialog.querySelector('.cd-session').textContent = dateFormat(c.session);
+  certDialog.querySelector('.cd-map').textContent = c.map;
+  certDialog.querySelector('.cd-id').textContent = c.id;
+  copyButton.dataset.id = c.id; copyButton.textContent = 'Copy verification link';
   certDialog.showModal();
 }
 certificates.forEach(c => {
   const card = document.createElement('button'); card.type = 'button'; card.className = 'certificate-card';
   card.setAttribute('aria-label', `View ${c.title} certificate`);
-  const preview = certificateElement(c); preview.setAttribute('aria-hidden', 'true');
-  const info = document.createElement('div'); info.className = 'certificate-info';
-  info.innerHTML = `<span><b>${c.title}</b><small>Issued ${dateFormat(c.date)}</small></span><span class="certificate-view">View →</span>`;
-  card.append(preview, info); card.addEventListener('click', () => openCertificate(c));
+  card.append(credentialElement(c));
+  card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); });
+  card.addEventListener('click', () => openCertificate(c));
   $('certificate-grid').append(card);
 });
-$('certificate-grid').insertAdjacentHTML('beforeend', '<div class="cert-pending"><b>Spanish</b>Certified test on Monday 12 June, 10:30.<br>Your certificate will appear here once you pass.</div>');
+$('certificate-grid').insertAdjacentHTML('beforeend', `<div class="cred cred-pending"><div class="cred-top"><span class="cred-brand">${logoSvg}Cognova Certified</span><span class="cred-live wait"><i></i>Pending</span></div><div class="cred-main"><div><p class="cred-field">Languages</p><p class="cred-skill">Spanish</p><p class="cred-holder">Certified test · Monday 12 June, 10:30</p></div></div><div class="cred-foot"><span>Issued when you pass</span><span>Singapore Studio</span></div></div>`);
 
 refreshPackOptions(); renderPacks(); renderCart(); renderDirectory(); renderUpcoming();
 })();
