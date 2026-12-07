@@ -240,17 +240,8 @@ const galleries = {
     ['wiring-workstation.webp', 'Wiring-map workstation', 'Clinicians review a wiring map before it is loaded onto the Mirror.']
   ],
   core: [
-    ['core.webp', 'Cognova Core', 'The cabinet that holds the neuromorphic array.'],
-    ['mirror-bay.webp', 'Mirror bay', 'Each bay loads one wiring map as a Mirror, which is erased after Write.'],
-    ['core-card.webp', 'Core unit', 'A Core unit as installed in a Studio.']
-  ],
-  studio: [
-    ['stage-front-3840.webp', 'Studio chair', 'Members sit here for Prime, Read and Write.'],
-    ['stage-side-3840.webp', 'Studio chair, side', 'The helmet arm folds back between sessions.'],
-    ['stage-rear-3840.webp', 'Studio chair, rear', 'Power and data run through the base.'],
-    ['prime-dock.webp', 'Prime dock', 'Where the infusion unit docks beside the chair.'],
-    ['studio-write.webp', 'A Write session', 'Sync writes the verified delta, then the Mirror is erased.'],
-    ['brand-write.webp', 'After the session', 'Changes settle over the following nights of sleep.']
+    ['core-card.webp', 'Cognova Core', 'Cognova Core houses Mirror Bays and runs skill tests on the models they hold.'],
+    ['mirror-bay.webp', 'Mirror Bay', 'A bay inside Cognova Core. Its neuromorphic array runs one learner’s Mirror at a time.']
   ]
 };
 const gallery = document.getElementById('gallery');

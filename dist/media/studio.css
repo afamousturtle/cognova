@@ -180,7 +180,7 @@ header .brand-wordmark {display:inline-flex;align-items:baseline;gap:11px}
 #mirror-bay .mirror-hardware figcaption{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.5}
 
 /* System diagram: Brain, Sync and Core in a row, with SkillPack feeding Core and Vault keeping the sealed map. */
-.system {display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,.5fr) minmax(0,1fr) minmax(150px,.75fr) minmax(0,1.15fr);align-items:center;margin:96px 0 92px}
+.system {--sat-gap:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,.5fr) minmax(0,1fr) minmax(150px,.75fr) minmax(0,1.15fr);margin:96px 0 92px}
 .system .node {position:relative;padding:24px 22px}
 .system .node b {font-size:clamp(18px,1.5vw,22px)}
 .system .node span {margin-top:6px;font-size:14px;color:#b4b6c4}
@@ -191,17 +191,42 @@ header .brand-wordmark {display:inline-flex;align-items:baseline;gap:11px}
 .sys-link span::after {content:"";position:absolute;bottom:-3px;width:7px;height:7px;border:solid currentColor;border-width:1px 1px 0 0}
 .sys-link .fwd::after {right:0;transform:rotate(45deg)}
 .sys-link .back::after {left:0;transform:rotate(-135deg)}
-.sys-sat {position:absolute;left:50%;transform:translateX(-50%);min-width:124px;padding:10px 16px;text-align:center;border:1px solid #ffffff30;border-radius:12px;background:#0f1020}
-.sys-sat b {display:block;font-size:15px;font-weight:600}
+.sys-sat {position:absolute;left:50%;transform:translateX(-50%);width:152px;padding:10px 16px;text-align:center;border:1px solid #ffffff30;border-radius:12px;background:#0f1020}
+.system .sys-sat b {display:block;font-size:clamp(18px,1.5vw,22px);font-weight:600}
 .sys-sat small {display:block;margin-top:2px;font-size:12px;color:#b4b6c4}
-.sys-sat::after {content:"";position:absolute;left:50%;width:1px;height:26px;background:linear-gradient(var(--glow),#9a8fff)}
-.sys-sat::before {content:"";position:absolute;left:50%;width:7px;height:7px;margin-left:-3px;border:solid #9a8fff;border-width:0 1px 1px 0;transform:rotate(45deg)}
-.skillpack {bottom:calc(100% + 28px)}
-.skillpack::after {top:100%}
-.skillpack::before {top:calc(100% + 21px)}
-.vault {top:calc(100% + 28px)}
-.vault::after {bottom:100%}
-.vault::before {bottom:calc(100% + 1px)}
+.sys-sat::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  width:9px;
+  height:7px;
+  transform:translateX(-50%);
+  clip-path:polygon(0 20%,12% 0,50% 67%,88% 0,100% 20%,50% 100%);
+}
+.skillpack {bottom:calc(100% + var(--sat-gap))}
+.skillpack::before {top:calc(100% + var(--sat-gap) - 10px);background:#b7aeff}
+.skillpack::after {content:"";position:absolute;left:50%;top:calc(100% + 2px);width:1px;height:calc(var(--sat-gap) - 6px);transform:translateX(-50%);background:#b7aeff}
+.vault {bottom:calc(100% + var(--sat-gap) - 1px)}
+.vault::before {top:calc(100% + 3px);transform:translateX(-50%) rotate(180deg);background:var(--glow)}
+.sys-link .fwd {padding:9px 0 0}
+.sys-link .fwd::before {top:0;bottom:auto}
+.sys-link .fwd::after {top:-3px;bottom:auto}
+@media(min-width:861px){
+  .sys-link {grid-template-rows:1fr auto auto 1fr;gap:0}
+  .sys-link .fwd {grid-row:2}
+  .sys-link .back {grid-row:3;margin-top:18px}
+  .map-path::before {
+    content:"";
+    position:absolute;
+    grid-area:1 / 1 / 2 / 2;
+    top:calc(6px - var(--sat-gap));
+    bottom:0;
+    left:50%;
+    width:1px;
+    transform:translateX(-50%);
+    background:var(--glow);
+  }
+}
 @media(prefers-reduced-motion:no-preference){
   .sys-link span::before {background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 12px);animation:flow 1.4s linear infinite}
   .sys-link .back::before {animation-direction:reverse}
@@ -209,7 +234,8 @@ header .brand-wordmark {display:inline-flex;align-items:baseline;gap:11px}
 @media(max-width:860px){
   .system {grid-template-columns:minmax(0,1fr);max-width:440px;margin:40px 0}
   .sys-link {grid-template-columns:1fr 1fr;padding:16px 0}
-  .sys-link span {padding:0}
+  .vault {grid-row:2}
+  .sys-link span,.sys-link .fwd {padding:0}
   .sys-link span::before,.sys-link span::after {display:none}
   .sys-link .fwd::after {display:inline;content:" ↓";position:static;border:0;transform:none}
   .sys-sat {position:static;transform:none;grid-column:1/-1;margin:8px auto 0}
