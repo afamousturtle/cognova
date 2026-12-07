@@ -56,10 +56,7 @@ function packCover(p, version = '') {
   const detail = version === '-wide';
   let content = '';
   let variant = 'plain';
-  if (p.publisher === 'NYU Shanghai') {
-    variant = 'nyu';
-    content = `<img src="media/nyu-shanghai-white.png" alt=""><span class="cover-code">${p.courseCode || ''}</span>`;
-  } else if (p.artwork !== null) {
+  if (p.artwork !== null) {
     variant = 'photo';
     content = `<img loading="${detail ? 'eager' : 'lazy'}" decoding="async" src="${cover(p, version)}" alt="">`;
   }
